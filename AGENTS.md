@@ -4,6 +4,21 @@ This repository is designed for long-running coding-agent work. The goal is not
 to maximize raw code output. The goal is to leave the repo in a state where the
 next session can continue without guessing.
 
+## New Project Setup
+
+Applies when STACK.md does not exist. Skip it in the project-template folder.
+Complete it before the Startup Workflow.
+
+1. Ask me: "Which language should this project use: Node.js, Java, Python, or
+   something else?" Also ask about the version, framework and build tool.
+   Stop and wait for my answer. Never guess or pick a default.
+2. If the folder already has code, say what you detect and ask me to confirm.
+3. Check that the tools are installed. Ask before installing anything.
+4. Record my answers in STACK.md.
+5. Set INSTALL_CMD, VERIFY_CMD and START_CMD in init.sh for that stack, add
+   its build folders to .gitignore, and update .github/workflows/verify.yml
+   if it exists.
+
 ## Startup Workflow
 
 Before writing code:
