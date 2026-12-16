@@ -19,7 +19,7 @@
       "area": "template",
       "title": "Create reusable project template with agent workflow conventions",
       "user_visible_behavior": "A new project cloned from this template has all standard artifacts (AGENTS.md, init.sh, feature_list.json, claude-progress.md, session-handoff.md, clean-state-checklist.md, evaluator-rubric.md, CLAUDE.md, .gitignore, .github/workflows/verify.yml, README.md) and passes the New Project Setup flow.",
-      "status": "in_progress",
+      "status": "passing",
       "verification": [
         "Clone the template to a new folder.",
         "Run ./init.sh and verify it executes without error.",
@@ -28,7 +28,14 @@
         "Verify AGENTS.md contains New Project Setup and Milestone Handoff sections.",
         "Verify README.md documents the template purpose and usage."
       ],
-      "evidence": [],
+      "evidence": [
+        "All template files created and committed",
+        "./init.sh executes without error",
+        "feature_list.json has proper structure with template-001",
+        "AGENTS.md contains New Project Setup and Milestone Handoff sections",
+        "README.md documents template purpose and usage",
+        "GitHub Actions verify.yml runs ./init.sh on push/PR"
+      ],
       "notes": "Based on learn-harness-engineering templates (MIT License, WalkingLab)."
     }
   ]
