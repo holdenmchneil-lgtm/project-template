@@ -33,6 +33,19 @@ A reusable project template for long-running coding-agent work. Provides standar
 - **`.gitignore`** — Ignores `.env`, `.env.*`, `*.local.md`, `*.jsonl` by default; projects add stack-specific build folders during setup.
 - **`.github/workflows/verify.yml`** — GitHub Actions workflow running on push to `main` and pull requests. Checks out code and runs `./init.sh`. Requires `contents: read` permission. Fails on purpose for unconfigured projects (since `VERIFY_CMD=(false)`).
 
+### Versioning & Releases (Not Automated)
+This template **does not enforce a versioning scheme**. The `v0.1-prototype` tag/release on this repository was created manually. Projects should decide and implement their own release policy. Common options:
+
+| Approach | How to Add |
+|----------|------------|
+| **Manual tags** | `git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z` then `gh release create` |
+| **Conventional Commits + Release Please** | Add `.github/workflows/release-please.yml` (Google's Release Please) |
+| **Semantic Release** | Add `semantic-release` config + GitHub Action; requires conventional commit messages |
+| **Changesets** | Add `@changesets/cli` + GitHub Action; contributors write change files per PR |
+| **Simple PR-merged tagging** | Add a workflow that tags `v<date>-<short-sha>` or increments patch on merge to `main` |
+
+**Recommendation for agent-driven projects**: Use a lightweight workflow that creates a version tag on every merge to `main` (e.g., `vYYYY.MM.DD-<short-sha>` or `v<major>.<minor>.<patch>` incremented by a `release: patch|minor|major` label on the PR). This keeps history readable without requiring conventional commit discipline from the agent.
+
 ### License
 - **`harness-LICENSE`** — MIT License, copyright WalkingLab (from the source repository).
 
@@ -56,7 +69,7 @@ Modifications made to the original templates:
 ## Usage
 
 ### As a GitHub Template
-Click **"Use this template"** on GitHub to create a new repository pre-populated with these files.
+Click **"Use this template"** on GitHub to create a new repository pre-populated with these files. The new repository will have its own independent history — the `v0.1-prototype` tag and release **do not transfer** (GitHub templates copy files only, not git history or tags).
 
 ### Manual Setup
 ```bash
