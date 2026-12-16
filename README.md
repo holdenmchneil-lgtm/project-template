@@ -26,25 +26,31 @@ A reusable project template for long-running coding-agent work. Provides standar
 | `session-handoff.md` | Compact handoff template: verified state, changes, broken/unverified items, next best step, and commands. |
 | `clean-state-checklist.md` | 6-item checklist to verify repo is ready for the next session. |
 | `evaluator-rubric.md` | 6-category rubric (Correctness, Verification, Scope Discipline, Reliability, Maintainability, Handoff Readiness) with Accept/Revise/Block verdict. |
-| `STACK.md` | *(Created during New Project Setup)* Records chosen language, version, framework, build tool, and configured commands. |
+| `STACK.md` | *(Created during New Project Setup)* Records chosen language, version, framework, build tool, configured commands, **and versioning policy**. |
 
 ### Configuration Files
 - **`CLAUDE.md`** — Single line: `@AGENTS.md` (delegates to the shared instructions).
 - **`.gitignore`** — Ignores `.env`, `.env.*`, `*.local.md`, `*.jsonl` by default; projects add stack-specific build folders during setup.
 - **`.github/workflows/verify.yml`** — GitHub Actions workflow running on push to `main` and pull requests. Checks out code and runs `./init.sh`. Requires `contents: read` permission. Fails on purpose for unconfigured projects (since `VERIFY_CMD=(false)`).
 
-### Versioning & Releases (Not Automated)
-This template **does not enforce a versioning scheme**. The `v0.1-prototype` tag/release on this repository was created manually. Projects should decide and implement their own release policy. Common options:
+### Versioning & Releases (Required Gate in New Project Setup)
+This template **does not enforce a versioning scheme by default**. The `v0.1-prototype` tag/release on this repository was created manually as a one-time action.
 
-| Approach | How to Add |
-|----------|------------|
-| **Manual tags** | `git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z` then `gh release create` |
-| **Conventional Commits + Release Please** | Add `.github/workflows/release-please.yml` (Google's Release Please) |
-| **Semantic Release** | Add `semantic-release` config + GitHub Action; requires conventional commit messages |
-| **Changesets** | Add `@changesets/cli` + GitHub Action; contributors write change files per PR |
-| **Simple PR-merged tagging** | Add a workflow that tags `v<date>-<short-sha>` or increments patch on merge to `main` |
+**However, the New Project Setup now includes a required gate (step 3) that forces every new project to explicitly choose a Versioning & Release Policy before any feature work begins.** The agent will not proceed until you select one:
 
-**Recommendation for agent-driven projects**: Use a lightweight workflow that creates a version tag on every merge to `main` (e.g., `vYYYY.MM.DD-<short-sha>` or `v<major>.<minor>.<patch>` incremented by a `release: patch|minor|major` label on the PR). This keeps history readable without requiring conventional commit discipline from the agent.
+| Policy | Description | Automation Level |
+|--------|-------------|------------------|
+| **None** | No version tags, no releases. History by commit hash only. | Manual |
+| **Manual** | You create tags/releases manually (`git tag`, `gh release create`). | Manual |
+| **Conventional Commits + Release Please** | Automated via Google's Release Please; requires conventional commit messages on every PR. | Automated |
+| **Semantic Release** | Fully automated via `semantic-release`; requires conventional commits and CI configuration. | Fully Automated |
+| **Changesets** | Contributors add change files per PR; `@changesets/cli` manages versions. | Semi-Automated |
+| **Date-based on merge** | Lightweight workflow tags `vYYYY.MM.DD-<short-sha>` on every merge to `main`. | Automated |
+| **PR-label bump** | Workflow reads `release: patch|minor|major` label on merged PR and increments accordingly. | Semi-Automated |
+
+**Recommendation for agent-driven projects**: **Date-based on merge** or **PR-label bump** — both keep history readable without requiring conventional commit discipline from the agent.
+
+The chosen policy is recorded in `STACK.md` and the corresponding workflow/config is added to `.github/workflows/`.
 
 ### License
 - **`harness-LICENSE`** — MIT License, copyright WalkingLab (from the source repository).
@@ -83,10 +89,19 @@ cd my-project
 When you open the project for the first time, the agent will:
 1. Detect that `STACK.md` does not exist.
 2. Ask you to choose a language (Node.js, Java, Python, or other), version, framework, and build tool.
-3. Record your answers in `STACK.md`.
-4. Configure `INSTALL_CMD`, `VERIFY_CMD`, `START_CMD` in `init.sh`.
-5. Add stack-specific build folders to `.gitignore`.
-6. Update `.github/workflows/verify.yml` if needed (e.g., for Java/Python setup steps).
+3. **Ask you to choose a Versioning & Release Policy** (required gate):
+   - **None** — No version tags, no releases.
+   - **Manual** — You create tags/releases manually.
+   - **Conventional Commits + Release Please** — Automated via Release Please; requires conventional commits.
+   - **Semantic Release** — Fully automated via `semantic-release`.
+   - **Changesets** — Contributors add change files per PR.
+   - **Date-based on merge** — Tags `vYYYY.MM.DD-<short-sha>` on every merge to `main`.
+   - **PR-label bump** — Workflow reads `release: patch|minor|major` label on merged PR.
+4. Record all answers in `STACK.md` (including `versioning:` field).
+5. Configure `INSTALL_CMD`, `VERIFY_CMD`, `START_CMD` in `init.sh`.
+6. Add stack-specific build folders to `.gitignore`.
+7. Update `.github/workflows/verify.yml` if needed.
+8. If versioning is not "None", add the chosen release workflow/config to `.github/workflows/` and document it in `STACK.md`.
 
 After setup, the standard **Startup Workflow** applies for every session.
 

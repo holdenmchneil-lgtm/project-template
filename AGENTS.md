@@ -14,10 +14,21 @@ Complete it before the Startup Workflow.
    Stop and wait for my answer. Never guess or pick a default.
 2. If the folder already has code, say what you detect and ask me to confirm.
 3. Check that the tools are installed. Ask before installing anything.
-4. Record my answers in STACK.md.
-5. Set INSTALL_CMD, VERIFY_CMD and START_CMD in init.sh for that stack, add
+4. **Versioning & Release Policy** — Ask me to choose one:
+   - **None** — No version tags, no releases. History by commit hash only.
+   - **Manual** — I create tags/releases manually (`git tag`, `gh release create`).
+   - **Conventional Commits + Release Please** — Automated via Google's Release Please; requires conventional commit messages on every PR.
+   - **Semantic Release** — Fully automated via `semantic-release`; requires conventional commits and CI configuration.
+   - **Changesets** — Contributors add change files per PR; `@changesets/cli` manages versions.
+   - **Date-based on merge** — Lightweight workflow tags `vYYYY.MM.DD-<short-sha>` on every merge to `main`.
+   - **PR-label bump** — Workflow reads `release: patch|minor|major` label on merged PR and increments accordingly.
+   Stop and wait for my answer. Never guess or pick a default.
+5. Record my answers in STACK.md (including `versioning:` field).
+6. Set INSTALL_CMD, VERIFY_CMD and START_CMD in init.sh for that stack, add
    its build folders to .gitignore, and update .github/workflows/verify.yml
    if it exists.
+7. If versioning is not "None", add the chosen release workflow/config to
+   `.github/workflows/` and document it in STACK.md.
 
 ## Startup Workflow
 
