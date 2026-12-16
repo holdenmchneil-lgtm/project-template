@@ -26,7 +26,7 @@ A reusable project template for long-running coding-agent work. Provides standar
 | `session-handoff.md` | Compact handoff template: verified state, changes, broken/unverified items, next best step, and commands. |
 | `clean-state-checklist.md` | 6-item checklist to verify repo is ready for the next session. |
 | `evaluator-rubric.md` | 6-category rubric (Correctness, Verification, Scope Discipline, Reliability, Maintainability, Handoff Readiness) with Accept/Revise/Block verdict. |
-| `STACK.md` | *(Created during New Project Setup)* Records chosen language, version, framework, build tool, configured commands, **and versioning policy**. |
+| `STACK.md` | *(Created during New Project Setup)* Records chosen language, version, framework, build tool, configured commands, **versioning policy, and project license**. |
 
 ### Configuration Files
 - **`CLAUDE.md`** — Single line: `@AGENTS.md` (delegates to the shared instructions).
@@ -52,8 +52,26 @@ This template **does not enforce a versioning scheme by default**. The `v0.1-pro
 
 The chosen policy is recorded in `STACK.md` and the corresponding workflow/config is added to `.github/workflows/`.
 
-### License
-- **`harness-LICENSE`** — MIT License, copyright WalkingLab (from the source repository).
+### Project License (Required Gate in New Project Setup)
+The template itself is **MIT-licensed** (from WalkingLab). The MIT License permits sublicensing, so **your project can use any license**. The New Project Setup includes a required gate (step 5) that forces you to explicitly choose:
+
+| License | Type | Notes |
+|---------|------|-------|
+| **MIT** | Permissive | Same as template; simple and widely used. |
+| **Apache-2.0** | Permissive | Includes patent grant; good for corporate use. |
+| **BSD-3-Clause** | Permissive | No endorsement clause. |
+| **GPL-3.0** | Copyleft | Requires derivatives to be GPL-licensed. |
+| **LGPL-3.0** | Weak Copyleft | Allows linking from proprietary code. |
+| **MPL-2.0** | File-level Copyleft | Middle ground between MIT and GPL. |
+| **Unlicense** | Public Domain | Maximum freedom; no warranty. |
+| **Custom** | You decide | You provide your own `LICENSE` file. |
+
+**What happens**:
+- If you choose a standard license, it's written to `LICENSE` (replacing `harness-LICENSE`).
+- If you choose **Custom**, `harness-LICENSE` is kept (documenting template origin) and you provide `LICENSE`.
+- The choice is recorded in `STACK.md` (`license:` field).
+
+The WalkingLab MIT notice is preserved in `harness-LICENSE` (or in your `LICENSE` if you include it) per the template's license terms.
 
 ---
 
@@ -97,11 +115,15 @@ When you open the project for the first time, the agent will:
    - **Changesets** — Contributors add change files per PR.
    - **Date-based on merge** — Tags `vYYYY.MM.DD-<short-sha>` on every merge to `main`.
    - **PR-label bump** — Workflow reads `release: patch|minor|major` label on merged PR.
-4. Record all answers in `STACK.md` (including `versioning:` field).
-5. Configure `INSTALL_CMD`, `VERIFY_CMD`, `START_CMD` in `init.sh`.
-6. Add stack-specific build folders to `.gitignore`.
-7. Update `.github/workflows/verify.yml` if needed.
-8. If versioning is not "None", add the chosen release workflow/config to `.github/workflows/` and document it in `STACK.md`.
+4. **Ask you to choose a Project License** (required gate):
+   - **MIT, Apache-2.0, BSD-3-Clause, GPL-3.0, LGPL-3.0, MPL-2.0, Unlicense** — Written to `LICENSE`.
+   - **Custom** — `harness-LICENSE` kept; you provide `LICENSE`.
+5. Record all answers in `STACK.md` (including `versioning:` and `license:` fields).
+6. Configure `INSTALL_CMD`, `VERIFY_CMD`, `START_CMD` in `init.sh`.
+7. Add stack-specific build folders to `.gitignore`.
+8. Update `.github/workflows/verify.yml` if needed.
+9. If versioning is not "None", add the chosen release workflow/config to `.github/workflows/` and document it in `STACK.md`.
+10. Write chosen license to `LICENSE` (or keep `harness-LICENSE` + ask for custom `LICENSE`).
 
 After setup, the standard **Startup Workflow** applies for every session.
 
@@ -109,4 +131,6 @@ After setup, the standard **Startup Workflow** applies for every session.
 
 ## License
 
-MIT License — see `harness-LICENSE` for full text. Copyright (c) 2025 WalkingLab (original templates); modifications copyright their respective contributors.
+**Template origin**: MIT License — see `harness-LICENSE` for full text. Copyright (c) 2025 WalkingLab (original templates); modifications copyright their respective contributors.
+
+**Your project**: Choose any license during New Project Setup (step 5). The MIT License permits sublicensing, so your project is not bound to MIT.

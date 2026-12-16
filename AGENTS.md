@@ -23,11 +23,22 @@ Complete it before the Startup Workflow.
    - **Date-based on merge** — Lightweight workflow tags `vYYYY.MM.DD-<short-sha>` on every merge to `main`.
    - **PR-label bump** — Workflow reads `release: patch|minor|major` label on merged PR and increments accordingly.
    Stop and wait for my answer. Never guess or pick a default.
-5. Record my answers in STACK.md (including `versioning:` field).
-6. Set INSTALL_CMD, VERIFY_CMD and START_CMD in init.sh for that stack, add
+5. **Project License** — Ask me to choose a license for *my project* (the template itself remains MIT-licensed from WalkingLab; my project can use any license):
+   - **MIT** — Permissive, same as template.
+   - **Apache-2.0** — Permissive with patent grant.
+   - **BSD-3-Clause** — Permissive, no endorsement.
+   - **GPL-3.0** — Copyleft.
+   - **LGPL-3.0** — Weak copyleft.
+   - **MPL-2.0** — File-level copyleft.
+   - **Unlicense** — Public domain dedication.
+   - **Custom** — I'll provide my own LICENSE file.
+   Stop and wait for my answer. Never guess or pick a default.
+   If not "Custom", write the chosen license to `LICENSE` (replacing `harness-LICENSE` which documents the template's origin). If "Custom", keep `harness-LICENSE` and ask me to provide `LICENSE`.
+6. Record my answers in STACK.md (including `versioning:` and `license:` fields).
+7. Set INSTALL_CMD, VERIFY_CMD and START_CMD in init.sh for that stack, add
    its build folders to .gitignore, and update .github/workflows/verify.yml
    if it exists.
-7. If versioning is not "None", add the chosen release workflow/config to
+8. If versioning is not "None", add the chosen release workflow/config to
    `.github/workflows/` and document it in STACK.md.
 
 ## Startup Workflow
